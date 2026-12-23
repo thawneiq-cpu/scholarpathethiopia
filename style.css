@@ -1,0 +1,416 @@
+/* GENERAL RESET */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: #f5f7fa;
+    color: #333;
+    line-height: 1.6;
+}
+
+/* NAVIGATION */
+header {
+    background: #102b4e;
+    padding: 15px 6%;
+}
+
+nav {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+}
+
+.logo {
+    color: white;
+    font-size: 24px;
+    font-weight: bold;
+}
+
+.logo span {
+    color: #f4c542;
+}
+
+nav ul {
+    display: flex;
+    list-style: none;
+    gap: 25px;
+}
+
+nav ul li a {
+    color: white;
+    text-decoration: none;
+    font-weight: bold;
+    transition: 0.3s;
+}
+
+nav ul li a:hover {
+    color: #f4c542;
+}
+
+/* HERO SECTION */
+.hero {
+    background: linear-gradient(rgba(16, 43, 78, 0.85), rgba(16, 43, 78, 0.85)),
+                url("images/hero.jpg");
+    background-size: cover;
+    background-position: center;
+    color: white;
+    text-align: center;
+    padding: 100px 20px;
+}
+
+.hero h1 {
+    font-size: 45px;
+    margin-bottom: 15px;
+}
+
+.hero p {
+    font-size: 18px;
+    margin-bottom: 25px;
+}
+
+/* EXPLORE SCHOLARSHIPS BUTTON */
+.hero a[href="scholarships.html"] {
+    display: inline-block;
+    background: #102b4e;
+    color: white !important;
+    padding: 15px 32px;
+    font-size: 20px;
+    font-weight: bold;
+    text-decoration: none !important;
+    border-radius: 6px;
+    margin: 10px;
+    transition: 0.3s;
+}
+
+.hero a[href="scholarships.html"]:hover {
+    background: #244d78;
+    color: white !important;
+}
+
+/* HOW IT WORKS LINK */
+.hero a[href="guide.html"] {
+    color: white !important;
+    font-size: 18px;
+    font-weight: bold;
+    text-decoration: none !important;
+    margin: 10px;
+}
+
+.hero a[href="guide.html"]:hover {
+    color: #f4c542 !important;
+}
+
+/* PAGE HEADINGS */
+.page-heading {
+    background: #102b4e;
+    color: white;
+    text-align: center;
+    padding: 60px 20px;
+}
+
+.page-heading h1 {
+    font-size: 36px;
+    margin-bottom: 10px;
+}
+
+/* GENERAL SECTIONS */
+section {
+    padding: 50px 8%;
+}
+
+section h2 {
+    color: #102b4e;
+    margin-bottom: 20px;
+    text-align: center;
+}
+
+/* INTRODUCTION */
+.intro {
+    text-align: center;
+    max-width: 900px;
+    margin: auto;
+}
+
+.intro p {
+    font-size: 17px;
+}
+
+/* SEARCH SECTION */
+.search-section {
+    text-align: center;
+}
+
+.search-box {
+    width: 80%;
+    max-width: 600px;
+    padding: 14px;
+    border: 1px solid #ccc;
+    border-radius: 6px;
+    font-size: 16px;
+}
+
+/* CARDS */
+.card-container,
+.scholarship-container,
+.guide-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 25px;
+    margin-top: 30px;
+}
+
+.card,
+.scholarship-card,
+.guide-card,
+.about-card {
+    background: white;
+    padding: 25px;
+    border-radius: 10px;
+    box-shadow: 0 3px 12px rgba(0, 0, 0, 0.08);
+    transition: 0.3s;
+}
+
+.card:hover,
+.scholarship-card:hover,
+.guide-card:hover,
+.about-card:hover {
+    transform: translateY(-5px);
+}
+
+.card h3,
+.scholarship-card h3,
+.guide-card h3,
+.about-card h3 {
+    color: #102b4e;
+    margin-bottom: 12px;
+}
+
+/* WHY SCHOLARPATH */
+.why-section {
+    background: #eaf0f6;
+    text-align: center;
+}
+
+/* HOW IT WORKS */
+.steps-container {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 25px;
+    margin-top: 30px;
+}
+
+.step {
+    background: white;
+    padding: 25px;
+    border-radius: 10px;
+    text-align: center;
+}
+
+/* SCHOLARSHIP FILTERS */
+.filter-container {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 15px;
+    margin: 25px 0;
+}
+
+.filter-container input,
+.filter-container select {
+    padding: 12px;
+    border: 1px solid #ccc;
+    border-radius: 6px;
+    font-size: 15px;
+}
+
+/* SCHOLARSHIP CARDS */
+.scholarship-card {
+    text-align: left;
+}
+
+.scholarship-card p {
+    margin: 8px 0;
+}
+
+/* GENERAL BUTTONS */
+.btn,
+a.btn,
+a.btn:visited {
+    display: inline-block;
+    padding: 12px 24px;
+    background: #102b4e;
+    color: white !important;
+    font-size: 16px;
+    font-weight: bold;
+    border-radius: 6px;
+    text-decoration: none;
+    transition: 0.3s;
+}
+
+.btn:hover,
+a.btn:hover {
+    background: #244d78;
+    color: white !important;
+}
+
+/* GUIDE PAGE */
+.guide-section {
+    max-width: 1100px;
+    margin: auto;
+}
+
+.guide-list {
+    padding-left: 25px;
+}
+
+.guide-note {
+    background: #eaf0f6;
+    padding: 20px;
+    border-left: 5px solid #102b4e;
+    border-radius: 6px;
+    margin: 25px 0;
+}
+
+/* ABOUT PAGE */
+.about-container {
+    max-width: 1100px;
+    margin: auto;
+}
+
+.about-text {
+    text-align: center;
+    margin-bottom: 30px;
+}
+
+.about-cta {
+    background: #102b4e;
+    color: white;
+    text-align: center;
+    padding: 45px 20px;
+    border-radius: 10px;
+    margin-top: 40px;
+}
+
+.about-cta h2 {
+    color: white;
+}
+
+.about-cta a {
+    display: inline-block;
+    background: white;
+    color: #102b4e;
+    padding: 12px 24px;
+    border-radius: 6px;
+    font-weight: bold;
+    text-decoration: none;
+}
+
+/* CONTACT PAGE */
+.contact-container {
+    max-width: 1000px;
+    margin: auto;
+}
+
+.contact-form {
+    max-width: 650px;
+    margin: 30px auto;
+    background: white;
+    padding: 30px;
+    border-radius: 10px;
+    box-shadow: 0 3px 12px rgba(0, 0, 0, 0.08);
+}
+
+.contact-form input,
+.contact-form textarea,
+.contact-form select {
+    width: 100%;
+    padding: 13px;
+    margin: 10px 0;
+    border: 1px solid #ccc;
+    border-radius: 6px;
+    font-size: 15px;
+}
+
+.contact-form textarea {
+    min-height: 130px;
+    resize: vertical;
+}
+
+/* FOOTER */
+footer {
+    background: #102b4e;
+    color: white;
+    text-align: center;
+    padding: 25px 15px;
+    margin-top: 40px;
+}
+
+footer a {
+    color: #f4c542;
+    text-decoration: none;
+}
+
+/* RESPONSIVE DESIGN */
+@media (max-width: 768px) {
+    nav {
+        flex-direction: column;
+        gap: 15px;
+    }
+
+    nav ul {
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 15px;
+    }
+
+    .hero h1 {
+        font-size: 32px;
+    }
+
+    .page-heading h1 {
+        font-size: 28px;
+    }
+
+    section {
+        padding: 35px 5%;
+    }
+
+    .search-box {
+        width: 100%;
+    }
+}/* INTRODUCTION VIDEO */
+
+.video-section {
+    padding: 65px 8%;
+    background: #f5f7fb;
+    text-align: center;
+}
+
+.video-container {
+    max-width: 950px;
+    margin: auto;
+}
+
+.video-container h2 {
+    color: #102b4e;
+    font-size: 32px;
+    margin-bottom: 12px;
+}
+
+.video-container p {
+    color: #555;
+    font-size: 16px;
+    margin-bottom: 28px;
+}
+
+.video-container video {
+    width: 100%;
+    border-radius: 12px;
+    display: block;
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15);
+}

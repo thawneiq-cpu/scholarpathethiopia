@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Contact Us | ScholarPath Ethiopia</title>
+
+    <link rel="stylesheet" href="style.css">
+
+    <style>
+
+        .contact-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 30px;
+            max-width: 1000px;
+            margin: 40px auto;
+        }
+
+        .contact-card {
+            background: white;
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.08);
+        }
+
+        .contact-card h3 {
+            color: #102b4e;
+            margin-bottom: 15px;
+        }
+
+        .contact-card p {
+            line-height: 1.7;
+        }
+
+        .contact-form {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+
+        .contact-form input,
+        .contact-form textarea {
+            width: 100%;
+            padding: 13px;
+            border: 1px solid #ccc;
+            border-radius: 6px;
+            font-family: Arial, sans-serif;
+            font-size: 15px;
+        }
+
+        .contact-form textarea {
+            min-height: 150px;
+            resize: vertical;
+        }
+
+        .contact-form button {
+            padding: 13px;
+            background: #102b4e;
+            color: white;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 16px;
+        }
+
+        .contact-form button:hover {
+            background: #1d426c;
+        }
+
+        .contact-note {
+            font-size: 13px;
+            color: #666;
+            margin-top: 12px;
+        }
+
+        @media (max-width: 600px) {
+            .contact-container {
+                padding: 0 15px;
+            }
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+    <!-- NAVIGATION -->
+
+    <header>
+        <nav>
+
+            <div class="logo">
+                ScholarPath<span> Ethiopia</span>
+            </div>
+
+            <ul>
+                <li><a href="index.html">Home</a></li>
+                <li><a href="scholarships.html">Scholarships</a></li>
+                <li><a href="countries.html">Countries</a></li>
+                <li><a href="guide.html">Application Guide</a></li>
+                <li><a href="about.html">About Us</a></li>
+                <li><a href="contact.html">Contact</a></li>
+				<li><a href="application.html">Apply Now</a></li>
+            </ul>
+
+        </nav>
+    </header>
+
+
+    <!-- PAGE HEADING -->
+
+    <section class="page-heading">
+
+        <p class="hero-label">WE WOULD LOVE TO HEAR FROM YOU</p>
+
+        <h1>Contact <span>Us.</span></h1>
+
+        <p>
+            Have a question or suggestion?
+            Get in touch with ScholarPath Ethiopia.
+        </p>
+
+    </section>
+
+
+    <!-- CONTACT INFORMATION -->
+
+    <section class="featured">
+
+        <h2>Get In Touch</h2>
+
+        <p>
+            We welcome your questions, feedback and suggestions.
+        </p>
+
+        <div class="contact-container">
+
+            <div class="contact-card">
+
+                <h3>Our Platform</h3>
+
+                <p>
+                    ScholarPath Ethiopia is designed to help students
+                    explore international scholarship and educational
+                    opportunities.
+                </p>
+
+                <br>
+
+                <h3>Questions and Feedback</h3>
+
+                <p>
+                    Use the contact form to share your questions,
+                    suggestions or feedback about our platform.
+                </p>
+
+                <br>
+
+                <h3>Important Reminder</h3>
+
+                <p>
+                    Always confirm scholarship details through
+                    official scholarship websites.
+                </p>
+
+            </div>
+
+
+            <!-- CONTACT FORM -->
+
+            <div class="contact-card">
+
+                <h3>Send Us a Message</h3>
+
+                <form class="contact-form" id="contactForm">
+
+                    <input
+                        type="text"
+                        id="name"
+                        placeholder="Your Full Name"
+                        required
+                    >
+
+                    <input
+                        type="email"
+                        id="email"
+                        placeholder="Your Email Address"
+                        required
+                    >
+
+                    <input
+                        type="text"
+                        id="subject"
+                        placeholder="Subject"
+                        required
+                    >
+
+                    <textarea
+                        id="message"
+                        placeholder="Write your message here..."
+                        required
+                    ></textarea>
+
+                    <button type="submit">
+                        Send Message
+                    </button>
+
+                </form>
+
+                <p class="contact-note">
+                    This demonstration form does not send messages
+                    to a real email address yet.
+                </p>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- CALL TO ACTION -->
+
+    <section class="search-section">
+
+        <h2>Keep Exploring</h2>
+
+        <p>
+            Your educational journey begins with discovering
+            the right opportunities.
+        </p>
+
+        <a href="scholarships.html" class="btn">
+            Explore Scholarships
+        </a>
+
+    </section>
+
+
+    <!-- FOOTER -->
+
+    <footer>
+
+        <h3>ScholarPath Ethiopia</h3>
+
+        <p>Connecting Ethiopian students to global opportunities.</p>
+
+        <p>© 2026 ScholarPath Ethiopia. All rights reserved.</p>
+
+    </footer>
+
+
+    <!-- JAVASCRIPT -->
+
+    <script>
+
+        document.getElementById("contactForm").addEventListener(
+            "submit",
+            function(event) {
+
+                event.preventDefault();
+
+                alert(
+                    "Thank you for contacting ScholarPath Ethiopia! " +
+                    "This is a demonstration form and your message " +
+                    "has not been sent."
+                );
+
+                document.getElementById("contactForm").reset();
+
+            }
+        );
+
+    </script>
+
+</body>
+
+</html>

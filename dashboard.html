@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Student Dashboard | ScholarPath Ethiopia</title>
+
+    <link rel="stylesheet" href="style.css">
+
+    <style>
+        .dashboard {
+            padding: 50px 8%;
+        }
+
+        .welcome {
+            margin-bottom: 35px;
+        }
+
+        .welcome h1 {
+            color: #102b4e;
+            margin-bottom: 10px;
+        }
+
+        .dashboard-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 25px;
+            margin-bottom: 40px;
+        }
+
+        .dashboard-card {
+            background: white;
+            padding: 25px;
+            border-radius: 10px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+        }
+
+        .dashboard-card h3 {
+            color: #102b4e;
+            margin-bottom: 12px;
+        }
+
+        .dashboard-card p {
+            color: #687589;
+        }
+
+        .dashboard-section {
+            background: white;
+            padding: 30px;
+            margin-bottom: 30px;
+            border-radius: 10px;
+        }
+
+        .dashboard-section h2 {
+            color: #102b4e;
+            margin-bottom: 20px;
+        }
+
+        .dashboard-button {
+            display: inline-block;
+            background: #102b4e;
+            color: white;
+            padding: 12px 22px;
+            border-radius: 5px;
+            text-decoration: none;
+            margin-top: 15px;
+        }
+
+        .dashboard-button:hover {
+            background: #c49a43;
+            color: #102b4e;
+        }
+
+        .dashboard-section li {
+            margin: 12px 0;
+            color: #526176;
+        }
+
+        #loading {
+            text-align: center;
+            margin: 50px;
+            color: #102b4e;
+        }
+
+        #logoutButton {
+            background: #102b4e;
+            color: white;
+            border: none;
+            padding: 10px 18px;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+
+        #logoutButton:hover {
+            background: #c49a43;
+        }
+    </style>
+
+</head>
+
+<body>
+
+    <header>
+        <nav>
+
+            <div class="logo">
+                ScholarPath<span> Ethiopia</span>
+            </div>
+
+            <ul>
+                <li><a href="index.html">Home</a></li>
+                <li><a href="scholarships.html">Scholarships</a></li>
+                <li><a href="countries.html">Countries</a></li>
+                <li><a href="about.html">About Us</a></li>
+                <li>
+                    <button id="logoutButton">Logout</button>
+                </li>
+            </ul>
+
+        </nav>
+    </header>
+
+
+    <div id="loading">
+        Loading your dashboard...
+    </div>
+
+
+    <main class="dashboard" id="dashboardContent" hidden>
+
+        <div class="welcome">
+
+            <h1>Welcome, <span id="studentName">Student</span>!</h1>
+
+            <p>
+                Manage your scholarship journey with ScholarPath Ethiopia.
+            </p>
+
+            <p>
+                Education Level: <strong id="educationLevel"></strong>
+            </p>
+
+        </div>
+
+
+        <div class="dashboard-grid">
+
+            <div class="dashboard-card">
+                <h3>Saved Scholarships</h3>
+                <p>0 Scholarships</p>
+            </div>
+
+            <div class="dashboard-card">
+                <h3>Applications</h3>
+                <p>0 Applications</p>
+            </div>
+
+            <div class="dashboard-card">
+                <h3>Upcoming Deadlines</h3>
+                <p>No deadlines recorded.</p>
+            </div>
+
+        </div>
+
+
+        <section class="dashboard-section">
+
+            <h2>Explore Scholarships</h2>
+
+            <p>
+                Discover opportunities available to students from Ethiopia.
+            </p>
+
+            <a href="scholarships.html" class="dashboard-button">
+                Browse Scholarships
+            </a>
+
+        </section>
+
+
+        <section class="dashboard-section">
+
+            <h2>Application Guide</h2>
+
+            <p>
+                Learn how to prepare documents and apply for international scholarships.
+            </p>
+
+            <a href="guide.html" class="dashboard-button">
+                Read Application Guide
+            </a>
+
+        </section>
+
+
+        <section class="dashboard-section">
+
+            <h2>Your Account</h2>
+
+            <p><strong>Name:</strong> <span id="profileName"></span></p>
+
+            <p><strong>Email:</strong> <span id="profileEmail"></span></p>
+
+            <p><strong>Education:</strong> <span id="profileEducation"></span></p>
+
+        </section>
+
+    </main>
+
+
+    <footer>
+
+        <h3>ScholarPath Ethiopia</h3>
+
+        <p>Connecting Ethiopian students to global opportunities.</p>
+
+        <p>© 2026 ScholarPath Ethiopia. All rights reserved.</p>
+
+    </footer>
+
+
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="supabase.js"></script>
+
+    <script>
+
+        async function loadDashboard() {
+
+            const loading = document.getElementById("loading");
+            const dashboard = document.getElementById("dashboardContent");
+
+            try {
+
+                const { data: { user }, error } =
+                    await supabaseClient.auth.getUser();
+
+                if (error || !user) {
+                    window.location.href = "login.html";
+                    return;
+                }
+
+                const { data: profile, error: profileError } =
+                    await supabaseClient
+                        .from("profiles")
+                        .select("full_name, education_level")
+                        .eq("user_id", user.id)
+                        .single();
+
+                if (profileError) {
+                    throw profileError;
+                }
+
+                const name = profile.full_name || "Student";
+                const education = profile.education_level || "Not specified";
+
+                document.getElementById("studentName").textContent = name;
+
+                document.getElementById("educationLevel").textContent = education;
+
+                document.getElementById("profileName").textContent = name;
+
+                document.getElementById("profileEmail").textContent = user.email;
+
+                document.getElementById("profileEducation").textContent = education;
+
+                loading.hidden = true;
+                dashboard.hidden = false;
+
+            } catch (error) {
+
+                loading.textContent =
+                    "Unable to load your profile: " + error.message;
+
+            }
+
+        }
+
+
+        document.getElementById("logoutButton").addEventListener(
+            "click",
+            async function() {
+
+                const { error } = await supabaseClient.auth.signOut();
+
+                if (error) {
+                    alert(error.message);
+                    return;
+                }
+
+                window.location.href = "login.html";
+
+            }
+        );
+
+
+        loadDashboard();
+
+    </script>
+
+</body>
+</html>

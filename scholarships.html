@@ -1,0 +1,517 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Scholarships | ScholarPath Ethiopia</title>
+
+    <link rel="stylesheet" href="style.css">
+
+    <style>
+        /* PAGE LAYOUT */
+
+        .scholarship-page {
+            width: 100%;
+            padding: 50px 6%;
+        }
+
+        /* EXPLORE OPPORTUNITIES */
+
+        .search-section {
+            width: 100%;
+            max-width: 1250px;
+            margin: 0 auto;
+            padding: 40px 0;
+            text-align: center;
+        }
+
+        .search-section h2 {
+            font-size: 36px;
+            color: #102b4e;
+            font-weight: bold;
+            text-align: center;
+            margin-bottom: 15px;
+        }
+
+        .search-section > p {
+            font-size: 18px;
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        /* SEARCH FILTERS */
+
+        .search-box {
+            width: 100%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 25px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 15px;
+            background: transparent;
+            border: none;
+            box-shadow: none;
+        }
+
+        .search-box input,
+        .search-box select {
+            flex: 1 1 210px;
+            min-width: 180px;
+            max-width: 270px;
+            height: 55px;
+            padding: 12px 15px;
+            font-size: 16px;
+            border: 1px solid #ccc;
+            border-radius: 8px;
+            background: white;
+        }
+
+        .search-box button {
+            height: 55px;
+            padding: 12px 30px;
+            background: #102b4e;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-size: 17px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        .search-box button:hover {
+            background: #244d78;
+        }
+
+        .reset-button {
+            display: block;
+            margin: 10px auto 0;
+            padding: 13px 30px;
+            background: #777;
+            color: white;
+            border: none;
+            border-radius: 7px;
+            font-size: 16px;
+            cursor: pointer;
+        }
+
+        .reset-button:hover {
+            background: #555;
+        }
+
+        /* SCHOLARSHIP RESULTS */
+
+        .featured {
+            width: 100%;
+            max-width: 1250px;
+            margin: 30px auto;
+            text-align: center;
+        }
+
+        .featured h2 {
+            color: #102b4e;
+            font-size: 30px;
+            margin-bottom: 25px;
+        }
+
+        .scholarship-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 25px;
+            width: 100%;
+        }
+
+        .scholarship-card {
+            background: white;
+            padding: 25px;
+            border-radius: 10px;
+            box-shadow: 0 3px 12px rgba(0, 0, 0, 0.08);
+            text-align: left;
+        }
+
+        .scholarship-card h3 {
+            color: #102b4e;
+            margin-bottom: 12px;
+        }
+
+        .scholarship-card p {
+            margin: 8px 0;
+        }
+
+        .scholarship-card a {
+            display: inline-block;
+            margin-top: 15px;
+            padding: 11px 20px;
+            background: #102b4e;
+            color: white;
+            text-decoration: none;
+            border-radius: 6px;
+            font-weight: bold;
+        }
+
+        .scholarship-card a:hover {
+            background: #244d78;
+        }
+
+        .no-results {
+            text-align: center;
+            font-size: 18px;
+            padding: 30px;
+            grid-column: 1 / -1;
+        }
+
+        .notice {
+            text-align: center;
+            margin: 35px auto;
+            max-width: 900px;
+            padding: 20px;
+            background: #eaf0f6;
+            border-radius: 8px;
+        }
+
+        @media (max-width: 768px) {
+            .scholarship-page {
+                padding: 25px 5%;
+            }
+
+            .search-section h2 {
+                font-size: 29px;
+            }
+
+            .search-box {
+                flex-direction: column;
+            }
+
+            .search-box input,
+            .search-box select,
+            .search-box button {
+                width: 100%;
+                max-width: 100%;
+            }
+        }
+    </style>
+
+</head>
+
+<body>
+
+    <!-- NAVIGATION -->
+
+    <header>
+        <nav>
+            <div class="logo">ScholarPath<span> Ethiopia</span></div>
+
+            <ul>
+                <li><a href="index.html">Home</a></li>
+                <li><a href="scholarships.html">Scholarships</a></li>
+                <li><a href="countries.html">Countries</a></li>
+                <li><a href="guide.html">Application Guide</a></li>
+                <li><a href="about.html">About Us</a></li>
+                <li><a href="contact.html">Contact</a></li>
+				<li><a href="application.html">Apply Now</a></li>
+            </ul>
+        </nav>
+    </header>
+
+
+    <main class="scholarship-page">
+
+        <!-- PAGE HEADING -->
+
+        <div class="page-heading">
+            <h1>Find Your Scholarship</h1>
+            <p>Discover opportunities around the world.</p>
+        </div>
+
+
+        <!-- EXPLORE OPPORTUNITIES -->
+
+        <section class="search-section">
+
+            <h2>Explore Opportunities</h2>
+
+            <p>
+                Find scholarship information that matches your educational goals.
+            </p>
+
+            <div class="search-box">
+
+                <input
+                    type="text"
+                    id="searchInput"
+                    placeholder="Search name, country or keyword"
+                >
+
+                <select id="levelFilter">
+                    <option value="">All Education Levels</option>
+                    <option value="High School">High School</option>
+                    <option value="Undergraduate">Undergraduate</option>
+                    <option value="Masters">Masters</option>
+                    <option value="PhD">PhD</option>
+                </select>
+
+                <select id="countryFilter">
+                    <option value="">All Countries</option>
+                    <option value="USA">USA</option>
+                    <option value="China">China</option>
+                    <option value="Germany">Germany</option>
+                    <option value="UK">UK</option>
+                    <option value="Japan">Japan</option>
+                    <option value="Canada">Canada</option>
+                    <option value="Türkiye">Türkiye</option>
+                    <option value="South Korea">South Korea</option>
+                </select>
+
+                <select id="fundingFilter">
+                    <option value="">All Funding Types</option>
+                    <option value="Fully Funded">Fully Funded</option>
+                    <option value="Partially Funded">Partially Funded</option>
+                    <option value="Varies">Varies</option>
+                </select>
+
+                <button onclick="filterScholarships()">Search</button>
+
+            </div>
+
+            <button class="reset-button" onclick="resetFilters()">
+                Reset Filters
+            </button>
+
+        </section>
+
+
+        <!-- SCHOLARSHIP RESULTS -->
+
+        <section class="featured">
+
+            <h2>Available Information</h2>
+
+            <div class="scholarship-container" id="scholarshipResults">
+
+            </div>
+
+        </section>
+
+
+        <!-- NOTICE -->
+
+        <div class="notice">
+            <strong>Important Notice:</strong>
+            These listings provide scholarship information and official
+            program resources. Availability, eligibility, funding and
+            deadlines may change. Always check the official websites
+            before applying.
+        </div>
+
+    </main>
+
+
+    <!-- FOOTER -->
+
+    <footer>
+
+        <h3>ScholarPath Ethiopia</h3>
+
+        <p>Connecting Ethiopian students to global opportunities.</p>
+
+        <div class="footer-links">
+            <a href="index.html">Home</a>
+            <a href="scholarships.html">Scholarships</a>
+            <a href="guide.html">Application Guide</a>
+            <a href="contact.html">Contact</a>
+        </div>
+
+        <p>© 2026 ScholarPath Ethiopia. All rights reserved.</p>
+
+    </footer>
+
+
+    <!-- JAVASCRIPT -->
+
+    <script>
+
+        const scholarships = [
+
+            {
+                name: "High School Exchange Programs",
+                country: "USA",
+                level: "High School",
+                funding: "Varies",
+                link: "https://exchanges.state.gov/"
+            },
+
+            {
+                name: "Chinese Government Scholarship",
+                country: "China",
+                level: "Undergraduate",
+                funding: "Fully Funded",
+                link: "https://www.campuschina.org/"
+            },
+
+            {
+                name: "DAAD Scholarship Programs",
+                country: "Germany",
+                level: "Masters",
+                funding: "Varies",
+                link: "https://www.daad.de/en/"
+            },
+
+            {
+                name: "Graduate Scholarship Opportunities",
+                country: "USA",
+                level: "PhD",
+                funding: "Varies",
+                link: "https://educationusa.state.gov/"
+            },
+
+            {
+                name: "MEXT Scholarship",
+                country: "Japan",
+                level: "Undergraduate",
+                funding: "Fully Funded",
+                link: "https://www.studyinjapan.go.jp/"
+            },
+
+            {
+                name: "Study in Canada",
+                country: "Canada",
+                level: "Masters",
+                funding: "Varies",
+                link: "https://www.educanada.ca/"
+            },
+
+            {
+                name: "Türkiye Scholarships",
+                country: "Türkiye",
+                level: "Undergraduate",
+                funding: "Fully Funded",
+                link: "https://www.turkiyeburslari.gov.tr/"
+            },
+
+            {
+                name: "Global Korea Scholarship",
+                country: "South Korea",
+                level: "Undergraduate",
+                funding: "Fully Funded",
+                link: "https://www.studyinkorea.go.kr/"
+            },
+
+            {
+                name: "Chevening Scholarships",
+                country: "UK",
+                level: "Masters",
+                funding: "Fully Funded",
+                link: "https://www.chevening.org/"
+            }
+
+        ];
+
+
+        function displayScholarships(data) {
+
+            const results = document.getElementById("scholarshipResults");
+
+            results.innerHTML = "";
+
+            if (data.length === 0) {
+
+                results.innerHTML =
+                    '<p class="no-results">No matching opportunities found. Try different filters.</p>';
+
+                return;
+            }
+
+            data.forEach(scholarship => {
+
+                results.innerHTML += `
+
+                    <div class="scholarship-card">
+
+                        <h3>${scholarship.name}</h3>
+
+                        <p><strong>Country:</strong> ${scholarship.country}</p>
+
+                        <p><strong>Education Level:</strong> ${scholarship.level}</p>
+
+                        <p><strong>Funding:</strong> ${scholarship.funding}</p>
+
+                        <a href="${scholarship.link}" target="_blank" rel="noopener noreferrer">
+                            Official Website →
+                        </a>
+
+                    </div>
+
+                `;
+
+            });
+
+        }
+
+
+        function filterScholarships() {
+
+            const search =
+                document.getElementById("searchInput").value.toLowerCase();
+
+            const level =
+                document.getElementById("levelFilter").value;
+
+            const country =
+                document.getElementById("countryFilter").value;
+
+            const funding =
+                document.getElementById("fundingFilter").value;
+
+            const filtered = scholarships.filter(item => {
+
+                const matchesSearch =
+                    item.name.toLowerCase().includes(search) ||
+                    item.country.toLowerCase().includes(search);
+
+                const matchesLevel =
+                    level === "" || item.level === level;
+
+                const matchesCountry =
+                    country === "" || item.country === country;
+
+                const matchesFunding =
+                    funding === "" || item.funding === funding;
+
+                return matchesSearch &&
+                       matchesLevel &&
+                       matchesCountry &&
+                       matchesFunding;
+
+            });
+
+            displayScholarships(filtered);
+
+        }
+
+
+        function resetFilters() {
+
+            document.getElementById("searchInput").value = "";
+            document.getElementById("levelFilter").value = "";
+            document.getElementById("countryFilter").value = "";
+            document.getElementById("fundingFilter").value = "";
+
+            displayScholarships(scholarships);
+
+        }
+
+
+        document.getElementById("searchInput")
+            .addEventListener("input", filterScholarships);
+
+
+        displayScholarships(scholarships);
+
+    </script>
+
+</body>
+</html>

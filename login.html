@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Login | ScholarPath Ethiopia</title>
+
+    <link rel="stylesheet" href="style.css">
+
+    <style>
+        .login-container {
+            max-width: 450px;
+            margin: 70px auto;
+            padding: 40px;
+            background: white;
+            border-radius: 12px;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.08);
+        }
+
+        .login-container h2 {
+            text-align: center;
+            color: #102b4e;
+            margin-bottom: 10px;
+        }
+
+        .login-container p {
+            text-align: center;
+            color: #687589;
+            margin-bottom: 25px;
+        }
+
+        .login-container label {
+            display: block;
+            margin-top: 18px;
+            font-weight: bold;
+        }
+
+        .login-container input {
+            width: 100%;
+            padding: 14px;
+            margin-top: 8px;
+            border: 1px solid #d8deea;
+            border-radius: 5px;
+            box-sizing: border-box;
+        }
+
+        .login-container button {
+            width: 100%;
+            padding: 14px;
+            margin-top: 25px;
+            background: #102b4e;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+
+        .login-container button:hover {
+            background: #c49a43;
+            color: #102b4e;
+        }
+
+        .login-container button:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+        }
+
+        .login-footer {
+            margin-top: 20px;
+            text-align: center;
+        }
+
+        .login-footer a {
+            color: #b18732;
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        #message {
+            margin-top: 15px;
+            text-align: center;
+            font-weight: bold;
+        }
+    </style>
+
+</head>
+
+<body>
+
+    <header>
+        <nav>
+            <div class="logo">
+                ScholarPath<span> Ethiopia</span>
+            </div>
+
+            <ul>
+                <li><a href="index.html">Home</a></li>
+                <li><a href="scholarships.html">Scholarships</a></li>
+                <li><a href="countries.html">Countries</a></li>
+                <li><a href="guide.html">Application Guide</a></li>
+                <li><a href="about.html">About Us</a></li>
+                <li><a href="contact.html">Contact</a></li>
+            </ul>
+        </nav>
+    </header>
+
+
+    <section class="login-container">
+
+        <h2>Welcome Back!</h2>
+
+        <p>Login to your ScholarPath account.</p>
+
+        <form id="loginForm">
+
+            <label for="email">Email Address</label>
+
+            <input
+                type="email"
+                id="email"
+                placeholder="Enter your email"
+                required
+            >
+
+            <label for="password">Password</label>
+
+            <input
+                type="password"
+                id="password"
+                placeholder="Enter your password"
+                required
+            >
+
+            <button type="submit" id="loginButton">
+                Login
+            </button>
+
+            <div id="message"></div>
+
+        </form>
+
+        <div class="login-footer">
+            <p>Don't have an account?
+                <a href="register.html">Register</a>
+            </p>
+        </div>
+
+    </section>
+
+
+    <footer>
+        <h3>ScholarPath Ethiopia</h3>
+        <p>Connecting Ethiopian students to global opportunities.</p>
+        <p>© 2026 ScholarPath Ethiopia. All rights reserved.</p>
+    </footer>
+
+
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="supabase.js"></script>
+
+    <script>
+
+        const loginForm = document.getElementById("loginForm");
+
+        loginForm.addEventListener("submit", async function(event) {
+
+            event.preventDefault();
+
+            const email = document.getElementById("email").value.trim();
+            const password = document.getElementById("password").value;
+
+            const message = document.getElementById("message");
+            const button = document.getElementById("loginButton");
+
+            message.textContent = "";
+
+            button.disabled = true;
+            button.textContent = "Logging in...";
+
+            try {
+
+                // Authenticate the student
+
+                const { data, error } =
+                    await supabaseClient.auth.signInWithPassword({
+                        email: email,
+                        password: password
+                    });
+
+                if (error) {
+                    throw error;
+                }
+
+                const user = data.user;
+
+                // Get the student's saved information
+
+                const fullName = user.user_metadata.full_name;
+                const education = user.user_metadata.education_level;
+
+                // Create or update the student's profile
+
+                const { error: profileError } = await supabaseClient
+                    .from("profiles")
+                    .upsert({
+                        user_id: user.id,
+                        full_name: fullName,
+                        education_level: education
+                    }, {
+                        onConflict: "user_id"
+                    });
+
+                if (profileError) {
+                    throw profileError;
+                }
+
+                message.textContent = "Login successful! Redirecting...";
+
+                setTimeout(function() {
+                    window.location.href = "dashboard.html";
+                }, 1200);
+
+            } catch (error) {
+
+                message.textContent = error.message;
+
+            } finally {
+
+                button.disabled = false;
+                button.textContent = "Login";
+
+            }
+
+        });
+
+    </script>
+
+</body>
+</html>
